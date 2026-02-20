@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>TrustBot — Asistente de Seguridad (Demo)</title>
+  <style>
+    :root { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif; }
+    body { margin: 0; background: #0b1220; color: #e8eefc; }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 24px; }
+    .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.12); border-radius: 16px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.25); }
+    h1 { font-size: 28px; margin: 0 0 6px; }
+    .sub { color: rgba(232,238,252,0.75); margin: 0 0 16px; line-height: 1.45; }
+    .pill { display: inline-block; padding: 6px 10px; border-radius: 999px; background: rgba(99,102,241,0.25); border: 1px solid rgba(99,102,241,0.45); font-size: 12px; color: #e8eefc; }
+    .grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 900px){ .grid{ grid-template-columns: 360px 1fr; } }
+    button.q { width: 100%; text-align: left; background: rgba(255,255,255,0.06); color: #e8eefc; border: 1px solid rgba(255,255,255,0.14); padding: 12px 12px; border-radius: 12px; cursor: pointer; transition: transform .05s ease; }
+    button.q:hover { background: rgba(255,255,255,0.09); }
+    button.q:active { transform: scale(0.99); }
+    .answer { padding: 14px; border-radius: 12px; background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.12); min-height: 220px; }
+    .answer h2 { font-size: 16px; margin: 0 0 10px; color: rgba(232,238,252,0.9); }
+    .answer p { margin: 0 0 10px; line-height: 1.55; color: rgba(232,238,252,0.85); }
+    .answer ul { margin: 8px 0 0 18px; color: rgba(232,238,252,0.85); line-height: 1.55; }
+    .footer { margin-top: 14px; font-size: 12px; color: rgba(232,238,252,0.7); line-height: 1.5; }
+    a { color: #a5b4fc; }
+    .toprow { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 10px; }
+    .brand { font-weight: 700; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <div class="toprow">
+        <span class="pill">Demo (FAQ interactiva)</span>
+        <span class="pill">TrustPay AI</span>
+        <span class="pill">Orientado a clientes</span>
+      </div>
+      <h1><span class="brand">TrustBot</span> — Asistente de Seguridad y Confianza</h1>
+      <p class="sub">
+        Esta es una demo simple para el reto: un canal permanente que resuelve dudas sobre
+        <b>ciberseguridad, privacidad y prevención de fraude</b> dentro de una Fintech.
+      </p>
+
+      <div class="grid">
+        <div id="questions" class="qs"></div>
+
+        <div class="answer" id="answer">
+          <h2>Elige una pregunta 👈</h2>
+          <p>Verás respuestas claras (sin jerga técnica) y pasos prácticos para proteger tu cuenta y tus transacciones.</p>
+          <p class="mono">Tip: esto demuestra “seguridad visible” y refuerza confianza.</p>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p><b>Aviso:</b> Esta demo no realiza operaciones financieras ni procesa datos personales reales. Es un prototipo conceptual para mostrar la integración de seguridad e IA en la experiencia de cliente.</p>
+        <p><b>Privacidad:</b> no se guardan conversaciones ni se envían datos a terceros en esta página (todo funciona localmente en el navegador).</p>
+      </div>
+    </div>
+  </div>
+
+<script>
+const qa = [
+  {
+    q: "¿Mis datos están seguros en TrustPay AI?",
+    a: [
+      "Protegemos tu información aplicando seguridad desde el diseño:",
+      [
+        "Cifrado de datos en tránsito y en reposo (tu información viaja y se almacena protegida).",
+        "Acceso bajo principio de mínimo privilegio (solo quien lo necesita).",
+        "Registros y monitorización para detectar accesos sospechosos."
+      ],
+      "Además, tú controlas la seguridad con verificación en dos pasos y alertas de actividad."
+    ]
+  },
+  {
+    q: "¿Cómo se protegen mis transacciones y pagos?",
+    a: [
+      "Cada transacción se valida con controles antifraude:",
+      [
+        "Detección de patrones anómalos (importe, ubicación, hora, dispositivo).",
+        "Confirmación reforzada si hay riesgo (por ejemplo, un segundo factor).",
+        "Alertas en tiempo real para que puedas bloquear o reportar rápido."
+      ],
+      "Objetivo: prevenir antes de que el fraude ocurra, no solo reaccionar después."
+    ]
+  },
+  {
+    q: "He visto un cargo extraño, ¿qué hago ahora?",
+    a: [
+      "Pasos recomendados (rápidos):",
+      [
+        "Bloquea temporalmente la tarjeta/cuenta desde la app (si aplica).",
+        "Cambia tu contraseña inmediatamente y activa 2FA si no lo tienes.",
+        "Revisa dispositivos con sesión iniciada y cierra los que no reconozcas.",
+        "Reporta el cargo desde la app para iniciar la investigación."
+      ],
+      "Consejo: actúa en los primeros minutos para reducir pérdidas."
+    ]
+  },
+  {
+    q: "¿Cómo evitar phishing (correos/SMS falsos) y estafas?",
+    a: [
+      "Reglas simples que evitan la mayoría de estafas:",
+      [
+        "No hagas clic en enlaces de SMS/correos que te meten prisa (“urgente”).",
+        "Comprueba el dominio y el remitente (errores y letras raras = mala señal).",
+        "Nunca compartas códigos de verificación; ningún soporte legítimo te los pedirá.",
+        "Si dudas, entra a la app escribiendo la URL manualmente, no desde enlaces."
+      ],
+      "La prevención es la mejor inversión: cuesta segundos y evita problemas grandes."
+    ]
+  },
+  {
+    q: "¿Qué pasa si pierdo el móvil o me roban la SIM (SIM swapping)?",
+    a: [
+      "Si pierdes el móvil o sospechas de SIM swapping:",
+      [
+        "Contacta con tu operador para bloquear la SIM y revisar portabilidades.",
+        "Desde otro dispositivo, cambia contraseña y revoca sesiones activas.",
+        "Activa métodos de verificación alternativos (app autenticadora).",
+        "Notifica a soporte para elevar controles en tu cuenta."
+      ],
+      "Esto reduce el riesgo de que alguien reciba tus códigos y acceda a tu cuenta."
+    ]
+  },
+  {
+    q: "¿Cómo tratáis mi privacidad y el uso de datos?",
+    a: [
+      "Principios de privacidad:",
+      [
+        "Minimización: solo pedimos los datos necesarios para el servicio.",
+        "Transparencia: te explicamos para qué se usa cada dato.",
+        "Control: puedes gestionar permisos y notificaciones.",
+        "Cumplimiento: enfoque alineado con RGPD y buenas prácticas."
+      ],
+      "En resumen: tus datos se usan para darte servicio y protegerte, no para sorpresas."
+    ]
+  }
+];
+
+const qWrap = document.getElementById("questions");
+const aBox = document.getElementById("answer");
+
+function renderAnswer(item){
+  const parts = item.a;
+  const title = `<h2>${item.q}</h2>`;
+  let body = "";
+  parts.forEach(p => {
+    if (Array.isArray(p)) {
+      body += "<ul>" + p.map(li => `<li>${li}</li>`).join("") + "</ul>";
+    } else {
+      body += `<p>${p}</p>`;
+    }
+  });
+  aBox.innerHTML = title + body + `<p class="mono">¿Necesitas más ayuda? En la app real, TrustBot derivaría a soporte si detecta riesgo alto.</p>`;
+}
+
+qa.forEach((item, idx) => {
+  const btn = document.createElement("button");
+  btn.className = "q";
+  btn.type = "button";
+  btn.textContent = item.q;
+  btn.onclick = () => renderAnswer(item);
+  qWrap.appendChild(btn);
+});
+</script>
+</body>
+</html>
